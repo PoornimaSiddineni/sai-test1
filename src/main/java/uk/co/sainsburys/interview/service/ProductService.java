@@ -61,31 +61,26 @@ public class ProductService {
         Map<String, ProductPrices> pricesMap = prices.stream()
                 .collect(Collectors.toMap(ProductPrices::getProductUid, price -> price));
 
-        List<UnifiedProduct> unifiedProducts = products.stream()
+        return products.stream()
                 .map(product -> {
-                    UnifiedProduct unified = new UnifiedProduct();
-                    unified.setProductUid(product.getProductUid());
-                    unified.setProductType(product.getProductType());
-                    unified.setName(product.getName());
-                    unified.setFullUrl(product.getFullUrl());
-
                     ProductPrices price = pricesMap.get(product.getProductUid());
-                    if (price != null) {
-                        unified.setUnitPrice(price.getUnitPrice());
-                        unified.setUnitPriceMeasure(price.getUnitPriceMeasure());
-                        unified.setUnitPriceMeasureAmount(price.getUnitPriceMeasureAmount());
-                    } else {
-                        unified.setUnitPrice(product.getUnitPrice());
-                        unified.setUnitPriceMeasure(product.getUnitPriceMeasure());
-                        unified.setUnitPriceMeasureAmount(product.getUnitPriceMeasureAmount());
-                    }
 
-                    return unified;
+                    Double unitPrice = price != null ? price.getUnitPrice() : product.getUnitPrice();
+                    String unitPriceMeasure = price != null ? price.getUnitPriceMeasure() : product.getUnitPriceMeasure();
+                    Integer unitPriceMeasureAmount = price != null ? price.getUnitPriceMeasureAmount() : product.getUnitPriceMeasureAmount();
+
+                    return new UnifiedProduct(
+                            product.getProductUid(),
+                            product.getProductType(),
+                            product.getName(),
+                            product.getFullUrl(),
+                            unitPrice,
+                            unitPriceMeasure,
+                            unitPriceMeasureAmount
+                    );
                 })
-                .filter(product -> typeFilter == null || typeFilter.isEmpty() || 
-                        product.getProductType().equalsIgnoreCase(typeFilter))
+                .filter(unified -> typeFilter == null || typeFilter.isEmpty() ||
+                        unified.productType().equalsIgnoreCase(typeFilter))
                 .collect(Collectors.toList());
-
-        return unifiedProducts;
     }
 }

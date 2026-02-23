@@ -1,32 +1,14 @@
 package uk.co.sainsburys.interview.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class UnifiedProduct {
-    @JsonProperty("product_uid")
-    private String productUid;
-
-    @JsonProperty("product_type")
-    private String productType;
-
-    @JsonProperty("name")
-    private String name;
-
-    @JsonProperty("full_url")
-    private String fullUrl;
-
-    @JsonProperty("unit_price")
-    private Double unitPrice;
-
-    @JsonProperty("unit_price_measure")
-    private String unitPriceMeasure;
-
-    @JsonProperty("unit_price_measure_amount")
-    private Integer unitPriceMeasureAmount;
+public record UnifiedProduct(
+        @JsonProperty("product_uid") String productUid,
+        @JsonProperty("product_type") String productType,
+        @JsonProperty("name") String name,
+        @JsonProperty("full_url") String fullUrl,
+        @JsonProperty("unit_price") Double unitPrice,
+        @JsonProperty("unit_price_measure") String unitPriceMeasure,
+        @JsonProperty("unit_price_measure_amount") Integer unitPriceMeasureAmount
+) {
 }
