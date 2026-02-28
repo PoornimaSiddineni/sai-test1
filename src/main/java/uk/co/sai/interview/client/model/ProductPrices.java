@@ -1,4 +1,4 @@
-package uk.co.sainsburys.interview.client.model;
+package uk.co.sai.interview.client.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;

@@ -1,4 +1,4 @@
-package uk.co.sainsburys.interview.response;
+package uk.co.sai.interview.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

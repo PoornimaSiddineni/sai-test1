@@ -1,11 +1,11 @@
-package uk.co.sainsburys.interview.service;
+package uk.co.sai.interview.service;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import uk.co.sainsburys.interview.client.model.Product;
-import uk.co.sainsburys.interview.client.model.ProductPrices;
-import uk.co.sainsburys.interview.response.UnifiedProduct;
+import uk.co.sai.interview.client.model.Product;
+import uk.co.sai.interview.client.model.ProductPrices;
+import uk.co.sai.interview.response.UnifiedProduct;
 
 import java.util.Arrays;
 import java.util.List;

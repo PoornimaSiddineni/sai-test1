@@ -1,4 +1,4 @@
-package uk.co.sainsburys.interview.config;
+package uk.co.sai.interview.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
